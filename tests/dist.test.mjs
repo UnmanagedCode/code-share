@@ -20,7 +20,7 @@ const walk = (rel) => {
 if (built) walk('');
 const read = (rel) => readFileSync(path.join(DEFAULT_DIST, rel), 'utf8');
 const html = Object.fromEntries(PAGES.map((p) => [p, built ? read(p) : '']));
-const HOST = ['/pluginBridge.js', '/pluginTheme.css'];
+const HOST = ['../../pluginBridge.js', '../../pluginTheme.css'];
 const refs = (page) => [...html[page].matchAll(/\s(?:src|href)="([^"]*)"/g)].map((m) => m[1]);
 
 // Invariant: both pages are built (by `npm install`).
@@ -42,7 +42,7 @@ test('every built file matches the served-path rule', () => {
   assert.ok(files.includes('theme-init.js'));
 });
 
-// Invariant: neither page has an inline script or style, and every URL is relative except index.html's two host URLs.
+// Invariant: neither page has an inline script or style, and every URL is relative, index.html's two host URLs included.
 test('built pages: no inline script/style, relative URLs', () => {
   for (const page of PAGES) {
     const h = html[page];
@@ -50,7 +50,6 @@ test('built pages: no inline script/style, relative URLs', () => {
     assert.equal(/<style[\s>]/.test(h), false, `${page}: <style>`);
     assert.equal(/\sstyle\s*=/.test(h), false, `${page}: style=`);
     for (const u of refs(page)) {
-      if (page === 'index.html' && HOST.includes(u)) continue;
       assert.ok(!/^(?:\/|[a-z][a-z0-9+.-]*:)/i.test(u), `${page}: not relative: ${u}`);
     }
   }
@@ -59,7 +58,7 @@ test('built pages: no inline script/style, relative URLs', () => {
 // Invariant: index.html keeps the host-contract head order: bridge, host sheet, theme-init.js, then the module.
 test('index.html head order', () => {
   const order = headRefs(html['index.html']);
-  assert.deepEqual(order.slice(0, 3), ['/pluginBridge.js', '/pluginTheme.css', 'theme-init.js']);
+  assert.deepEqual(order.slice(0, 3), ['../../pluginBridge.js', '../../pluginTheme.css', 'theme-init.js']);
   assert.match(order[3], /^\.\/assets\/index-[A-Za-z0-9_-]+\.js$/);
 });
 

@@ -60,7 +60,7 @@ frontend/
 | `src/cc-theme-fallback.css` | A one-time snapshot of code-conductor's `web/src/themeTokens.css` wrapped in `@layer base`. Embedded, the host's unlayered `/pluginTheme.css` wins; standalone, this is the palette. Never update it to track code-conductor |
 | `public/theme-init.js` | Standalone only: toggles `.dark` from `prefers-color-scheme`, live. Embedded, the bridge has set `data-cc-theme` and owns `.dark`, so it does nothing |
 
-- `index.html` loads, in order: `/pluginBridge.js` (blocking), `/pluginTheme.css`, `theme-init.js`, the module.
+- `index.html` loads, in order: `../../pluginBridge.js` (blocking), `../../pluginTheme.css`, `theme-init.js`, the module. The `../../` is relative to the plugin root `/plugins/<id>/`, the only directory `index.html` is served from (its `/index.html` alias is the same directory), so it resolves under any prefix code-conductor is served under.
 - No theme toggle of the page's own: inside code-conductor the page follows the host.
 - Colours in our own code come only from tokens (`bg-card`, `text-muted-foreground`, …). The one exception is `QrCode.tsx`: black modules on white, whatever the theme, because scanners need that contrast.
 
