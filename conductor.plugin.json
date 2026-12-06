@@ -9,7 +9,9 @@
   },
   "frontend": {
     "path": "/",
-    "navLabel": "Code Share"
+    "navLabel": "Share",
+    "category": "Project",
+    "icon": "share-2"
   },
   "mcp": {
     "endpoint": "/api/mcp",
