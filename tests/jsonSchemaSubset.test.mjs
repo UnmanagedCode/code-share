@@ -46,7 +46,7 @@ test('validate reports each class of mismatch', () => {
 
 // Invariant: the port's keyword and type sets equal code-conductor's source (runs when CODE_CONDUCTOR_DIR is set).
 test('KEYWORDS and TYPES match code-conductor', { skip: !process.env.CODE_CONDUCTOR_DIR }, () => {
-  const file = path.join(process.env.CODE_CONDUCTOR_DIR, 'src/mcp/jsonSchemaSubset.ts');
+  const file = path.join(process.env.CODE_CONDUCTOR_DIR, 'src/jsonSchemaSubset.ts');
   assert.ok(existsSync(file), file);
   const src = readFileSync(file, 'utf8');
   const setOf = (name) => [...src.match(new RegExp(`const ${name} = new Set\\(\\[([^\\]]*)\\]`))[1].matchAll(/'([^']+)'/g)].map(m => m[1]);
